@@ -1,0 +1,65 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block content %}
+  <div class="app-shell">
+    {{ govukBackLink({
+      text: "Back to tasks",
+      href: "/tasks"
+    }) }}
+
+    {% if successBanner %}
+      {{ govukNotificationBanner({
+        titleText: "Success",
+        html: "<h2 class=\"govuk-notification-banner__heading\">" ~ successBanner.heading ~ "</h2><p class=\"govuk-body\">" ~ successBanner.text ~ "</p>"
+      }) }}
+    {% endif %}
+
+    <section class="task-record">
+      <div class="task-record__header">
+        <div class="task-record__heading">
+          <h1 class="govuk-heading-l task-record__title">{{ task.title }}</h1>
+          <div class="task-record__status-row">
+            {{ govukTag({
+              text: task.statusLabel,
+              classes: task.statusTagClass
+            }) }}
+            {% if task.isOverdue %}
+              <span class="task-record__alert">Overdue</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <form class="task-record__action-form" action="/tasks/{{ task.id }}/action" method="get">
+          <label class="govuk-visually-hidden" for="detail-choice">Choose an action for {{ task.title }}</label>
+          <select class="govuk-select task-record__action-select" id="detail-choice" name="choice">
+            <option value="status">Update status</option>
+            <option value="delete">Delete task</option>
+          </select>
+          <button class="govuk-button govuk-button--secondary task-record__action-button" type="submit">Go</button>
+        </form>
+      </div>
+
+      <table class="govuk-table task-detail-table">
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Description</th>
+            <td class="govuk-table__cell">{{ task.descriptionText }}</td>
+          </tr>
+          <tr class="govuk-table__row{% if task.isOverdue %} task-table__row--overdue{% endif %}">
+            <th scope="row" class="govuk-table__header">Due date</th>
+            <td class="govuk-table__cell{% if task.isOverdue %} task-table__cell--overdue{% endif %}">{{ task.dueDateDisplay }}</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Created</th>
+            <td class="govuk-table__cell">{{ task.createdDateDisplay }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+{% endblock %}

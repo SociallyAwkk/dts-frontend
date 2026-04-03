@@ -1,5 +1,12 @@
 {% extends "template.njk" %}
 
 {% block content %}
-  <h1 class="govuk-heading-xl">Something went wrong</h1>
+  <section class="form-shell form-shell--danger">
+    <p class="form-shell__kicker">Application error</p>
+    <h1 class="govuk-heading-xl">Something went wrong</h1>
+    <p class="govuk-body-l">{{ message or "The task service could not complete this request." }}</p>
+    <p class="govuk-body">
+      <a class="govuk-link govuk-link--no-visited-state" href="/tasks">Return to the task list</a>
+    </p>
+  </section>
 {% endblock %}

@@ -1,5 +1,5 @@
-Feature: Initial Functional test
+Feature: Task frontend
 
-    Scenario: The home page loads
-        When I go to '/'
-        Then the page should include 'Default page template' 
+    Scenario: The create task page loads
+        When I go to '/tasks/new'
+        Then the page should include 'Add a new task to the queue'

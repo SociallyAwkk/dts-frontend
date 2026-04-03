@@ -1,0 +1,97 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block content %}
+  <div class="app-shell">
+    {{ govukBackLink({
+      text: "Back to tasks",
+      href: "/tasks"
+    }) }}
+
+    {% if errors.length %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errors
+      }) }}
+    {% endif %}
+
+    <section class="task-form-page">
+      <div class="task-form-page__intro">
+        <p class="task-form-page__label">Create task</p>
+        <h1 class="govuk-heading-l task-form-page__title">Add a new task</h1>
+        <p class="govuk-body">Fill in the task details and assign the initial status.</p>
+      </div>
+
+      <form action="/tasks" method="post" novalidate>
+      <div class="govuk-form-group{% if fieldErrors.title %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="title">Title</label>
+        <p class="govuk-hint">Short action-focused summary.</p>
+        {% if fieldErrors.title %}
+          <p id="title-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ fieldErrors.title }}
+          </p>
+        {% endif %}
+        <input
+          class="govuk-input{% if fieldErrors.title %} govuk-input--error{% endif %}"
+          id="title"
+          name="title"
+          type="text"
+          value="{{ values.title }}"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--m" for="description">Description</label>
+        <p class="govuk-hint">Optional context, handover notes, or next action detail.</p>
+        <textarea
+          class="govuk-textarea"
+          id="description"
+          name="description"
+          rows="5"
+        >{{ values.description }}</textarea>
+      </div>
+
+      <div class="govuk-form-group{% if fieldErrors.dueDateTime %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="dueDateTime">Due date and time</label>
+        {% if fieldErrors.dueDateTime %}
+          <p id="dueDateTime-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ fieldErrors.dueDateTime }}
+          </p>
+        {% endif %}
+        <input
+          class="govuk-input{% if fieldErrors.dueDateTime %} govuk-input--error{% endif %}"
+          id="dueDateTime"
+          name="dueDateTime"
+          type="datetime-local"
+          value="{{ values.dueDateTime }}"
+        >
+      </div>
+
+      <div class="govuk-form-group{% if fieldErrors.status %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="status">Status</label>
+        {% if fieldErrors.status %}
+          <p id="status-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ fieldErrors.status }}
+          </p>
+        {% endif %}
+        <select class="govuk-select{% if fieldErrors.status %} govuk-select--error{% endif %}" id="status" name="status">
+          {% for option in statusOptions %}
+            <option value="{{ option.value }}"{% if values.status == option.value %} selected{% endif %}>{{ option.text }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+        <div class="task-form-page__actions">
+          {{ govukButton({
+            text: "Create task"
+          }) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="/tasks">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </div>
+{% endblock %}

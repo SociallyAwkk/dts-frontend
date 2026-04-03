@@ -1,5 +1,12 @@
 {% extends "template.njk" %}
 
 {% block content %}
-  <h1 class="govuk-heading-xl">Page Not Found</h1>
+  <section class="form-shell">
+    <p class="form-shell__kicker">Not found</p>
+    <h1 class="govuk-heading-xl">Page not found</h1>
+    <p class="govuk-body-l">{{ message or "Check the URL and try again." }}</p>
+    <p class="govuk-body">
+      <a class="govuk-link govuk-link--no-visited-state" href="/tasks">Go to the task list</a>
+    </p>
+  </section>
 {% endblock %}

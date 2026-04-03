@@ -1,0 +1,60 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block content %}
+  <div class="app-shell">
+    {{ govukBackLink({
+      text: "Back to task",
+      href: "/tasks/" ~ task.id
+    }) }}
+
+    <section class="task-record task-record--danger">
+      <div class="task-record__header">
+        <div class="task-record__heading">
+          <p class="task-record__section-label task-record__section-label--danger">Delete task</p>
+          <h1 class="govuk-heading-l task-record__title">{{ task.title }}</h1>
+          <div class="task-record__status-row">
+            <span class="task-record__alert">This action is permanent</span>
+          </div>
+        </div>
+      </div>
+
+      <table class="govuk-table task-detail-table">
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Status</th>
+            <td class="govuk-table__cell">{{ task.statusLabel }}</td>
+          </tr>
+          <tr class="govuk-table__row{% if task.isOverdue %} task-table__row--overdue{% endif %}">
+            <th scope="row" class="govuk-table__header">Due date</th>
+            <td class="govuk-table__cell{% if task.isOverdue %} task-table__cell--overdue{% endif %}">{{ task.dueDateDisplay }}</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Description</th>
+            <td class="govuk-table__cell">{{ task.descriptionText }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="task-record__body">
+        {{ govukWarningText({
+          text: "You cannot undo this action once the task has been deleted.",
+          iconFallbackText: "Warning"
+        }) }}
+
+        <form action="/tasks/{{ task.id }}/delete" method="post">
+          <div class="task-record__footer">
+            {{ govukButton({
+              text: "Delete task",
+              classes: "govuk-button--warning"
+            }) }}
+            <a class="govuk-link govuk-link--no-visited-state" href="/tasks/{{ task.id }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+{% endblock %}

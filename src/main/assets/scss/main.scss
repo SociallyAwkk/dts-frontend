@@ -1,1 +1,375 @@
 @import 'govuk-frontend';
+
+:root {
+  --app-ink: #15202b;
+  --app-accent: #0f5b78;
+  --app-accent-soft: #dceef5;
+  --app-panel: #ffffff;
+  --app-surface: #f3f7fa;
+  --app-border: #b1c4cf;
+  --app-danger-soft: #fbe6e3;
+}
+
+body {
+  background: radial-gradient(circle at top right, rgb(15 91 120 / 0.08), transparent 38%),
+    linear-gradient(180deg, #f8fbfd 0%, #eef4f7 100%);
+}
+
+.app-shell {
+  padding-bottom: 2rem;
+}
+
+.app-hero,
+.detail-hero,
+.form-shell {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 16px 40px rgb(21 32 43 / 0.08);
+}
+
+.form-shell__kicker {
+  color: var(--app-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+}
+
+.detail-hero__title {
+  margin-bottom: 0.75rem;
+}
+
+.task-page-actions {
+  margin-bottom: 0.75rem;
+}
+
+.task-page-actions .govuk-button {
+  margin-bottom: 0;
+}
+
+.task-filters {
+  border-bottom: 1px solid #b1c4cf;
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.task-filter {
+  border-bottom: 3px solid transparent;
+  color: var(--app-ink);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding: 0.875rem 0.5rem;
+  text-decoration: none;
+}
+
+.task-filter:hover {
+  background: #eef4f7;
+  text-decoration: none;
+}
+
+.task-filter--active {
+  border-bottom-color: var(--app-accent);
+  font-weight: 700;
+}
+
+.task-filter--alert .task-filter__count {
+  color: #b10e1e;
+}
+
+.task-filter__label,
+.task-filter__count {
+  font-size: 1rem;
+}
+
+.task-list-header {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.task-list-header__title,
+.task-list-header__count {
+  margin-bottom: 0;
+}
+
+.task-table-shell {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 24px rgb(21 32 43 / 0.06);
+  overflow: hidden;
+}
+
+.task-table {
+  margin-bottom: 0;
+}
+
+.task-table .govuk-table__header {
+  background: #f3f7fa;
+  border-bottom: 1px solid var(--app-border);
+  color: #24333d;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.task-table .govuk-table__cell,
+.task-table .govuk-table__header {
+  padding: 0.9rem 1rem;
+}
+
+.task-table__row {
+  background: #fff;
+  transition: background-color 120ms ease-in-out;
+}
+
+.task-table__row:hover {
+  background: #f8fbfd;
+}
+
+.task-table__row--overdue {
+  background: #fff2f0;
+}
+
+.task-table__row--overdue:hover {
+  background: #fde7e3;
+}
+
+.task-table__task {
+  min-width: 22rem;
+}
+
+.task-table__task-main {
+  align-items: baseline;
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.task-table__task-link {
+  font-weight: 700;
+}
+
+.task-table__task-description {
+  color: #3d5966;
+  margin-bottom: 0;
+}
+
+.task-table__actions {
+  white-space: nowrap;
+}
+
+.task-table__action-form {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-table__action-select {
+  min-width: 10rem;
+}
+
+.task-table__action-button {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.task-table__cell--overdue {
+  color: #b10e1e;
+  font-weight: 700;
+}
+
+.task-empty-state {
+  border-top: 1px solid var(--app-border);
+  padding: 1.25rem 0 0;
+}
+
+.task-empty-state .govuk-button {
+  margin-bottom: 0;
+}
+
+.task-form-page {
+  max-width: 42rem;
+  padding-top: 0.5rem;
+}
+
+.task-form-page__intro {
+  border-bottom: 1px solid var(--app-border);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.task-form-page__label {
+  color: #505a5f;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.task-form-page__title {
+  margin-bottom: 0.75rem;
+}
+
+.task-form-page__actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.task-form-page__actions .govuk-button {
+  margin-bottom: 0;
+}
+
+.form-shell {
+  border-left: 8px solid var(--app-accent);
+  padding: 2rem;
+}
+
+.form-shell--danger {
+  background: linear-gradient(180deg, #ffffff 0%, var(--app-danger-soft) 100%);
+  border-left-color: #b10e1e;
+}
+
+.form-shell__intro {
+  margin-bottom: 2rem;
+  max-width: 42rem;
+}
+
+.form-shell__actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-shell__actions .govuk-button {
+  margin-bottom: 0;
+}
+
+.detail-hero {
+  align-items: start;
+  border-left: 8px solid var(--app-accent);
+  margin-bottom: 1.5rem;
+  padding: 2rem;
+}
+
+.detail-hero--compact {
+  margin-bottom: 1rem;
+}
+
+.detail-hero__status {
+  margin-top: 0.75rem;
+}
+
+.detail-hero__actions {
+  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.detail-hero__actions .govuk-button {
+  margin-bottom: 0;
+}
+
+.task-record {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 24px rgb(21 32 43 / 0.06);
+  overflow: hidden;
+}
+
+.task-record--danger {
+  border-color: #d8a29a;
+}
+
+.task-record__header {
+  align-items: start;
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+}
+
+.task-record__section-label {
+  color: #505a5f;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.task-record__section-label--danger {
+  color: #b10e1e;
+}
+
+.task-record__title {
+  margin-bottom: 0.75rem;
+}
+
+.task-record__status-row {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.task-record__alert {
+  color: #b10e1e;
+  font-weight: 700;
+}
+
+.task-record__action-form {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-record__action-select {
+  min-width: 11rem;
+}
+
+.task-record__action-button {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.task-detail-table {
+  margin-bottom: 0;
+}
+
+.task-detail-table .govuk-table__header,
+.task-detail-table .govuk-table__cell {
+  padding: 1rem 1.5rem;
+}
+
+.task-detail-table .govuk-table__header {
+  background: #f3f7fa;
+  width: 14rem;
+}
+
+.task-record__body {
+  padding: 1.5rem;
+}
+
+.task-record__body > :last-child {
+  margin-bottom: 0;
+}
+
+.task-record__footer {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.task-record__footer .govuk-button {
+  margin-bottom: 0;
+}
+
+.detail-summary {
+  background: rgb(255 255 255 / 0.8);
+  padding: 0 1rem;
+}

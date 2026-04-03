@@ -1,7 +1,21 @@
 {% extends "govuk/template.njk" %}
 
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+
+{% block pageTitle %}
+  {{ pageTitle or "Case task tracker" }}
+{% endblock %}
+
 {% block head %}
   {% include "webpack/css.njk" %}
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/tasks",
+    serviceName: "Case task tracker",
+    serviceUrl: "/tasks"
+  }) }}
 {% endblock %}
 
 {% block bodyEnd %}

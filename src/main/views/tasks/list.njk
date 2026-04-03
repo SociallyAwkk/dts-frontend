@@ -1,0 +1,105 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block content %}
+  <div class="app-shell">
+    <div class="task-page-actions">
+      {{ govukButton({
+        text: "Create task",
+        href: "/tasks/new"
+      }) }}
+    </div>
+
+    <nav class="task-filters" aria-label="Filter tasks">
+      {% for option in filterOptions %}
+        <a
+          class="task-filter{% if option.isActive %} task-filter--active{% endif %}{% if option.key == 'overdue' and option.count %} task-filter--alert{% endif %}"
+          href="{{ option.href }}"
+          {% if option.isActive %}aria-current="page"{% endif %}
+        >
+          <span class="task-filter__label">{{ option.label }}</span>
+          <span class="task-filter__count">{{ option.count }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    {% if successBanner %}
+      {{ govukNotificationBanner({
+        titleText: "Success",
+        html: "<h2 class=\"govuk-notification-banner__heading\">" ~ successBanner.heading ~ "</h2><p class=\"govuk-body\">" ~ successBanner.text ~ "</p>"
+      }) }}
+    {% endif %}
+
+    <div class="task-list-header">
+      <h2 class="govuk-heading-m task-list-header__title">
+        {% if selectedFilter == 'todo' %}
+          To do tasks
+        {% elif selectedFilter == 'in-progress' %}
+          In progress tasks
+        {% elif selectedFilter == 'overdue' %}
+          Overdue tasks
+        {% else %}
+          All tasks
+        {% endif %}
+      </h2>
+      <p class="govuk-body task-list-header__count">{{ tasks.length }} shown</p>
+    </div>
+
+    {% if tasks.length %}
+      <section class="task-table-shell" aria-label="Tasks">
+        <table class="govuk-table task-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Task</th>
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header">Due</th>
+              <th scope="col" class="govuk-table__header">Created</th>
+              <th scope="col" class="govuk-table__header">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for task in tasks %}
+              <tr class="govuk-table__row task-table__row{% if task.isOverdue %} task-table__row--overdue{% endif %}">
+                <td class="govuk-table__cell task-table__task">
+                  <div class="task-table__task-main">
+                    <a class="govuk-link govuk-link--no-visited-state task-table__task-link" href="/tasks/{{ task.id }}">{{ task.title }}</a>
+                  </div>
+                  <p class="govuk-body-s task-table__task-description">{{ task.descriptionText }}</p>
+                </td>
+                <td class="govuk-table__cell">
+                  {{ govukTag({
+                    text: task.statusLabel,
+                    classes: task.statusTagClass
+                  }) }}
+                </td>
+                <td class="govuk-table__cell{% if task.isOverdue %} task-table__cell--overdue{% endif %}">
+                  {{ task.dueDateDisplay }}
+                </td>
+                <td class="govuk-table__cell">{{ task.createdDateDisplay }}</td>
+                <td class="govuk-table__cell task-table__actions">
+                  <form class="task-table__action-form" action="/tasks/{{ task.id }}/action" method="get">
+                    <label class="govuk-visually-hidden" for="choice-{{ task.id }}">Choose an action for {{ task.title }}</label>
+                    <select class="govuk-select task-table__action-select" id="choice-{{ task.id }}" name="choice">
+                      <option value="view">View task</option>
+                      <option value="status">Update status</option>
+                      <option value="delete">Delete task</option>
+                    </select>
+                    <button class="govuk-button govuk-button--secondary task-table__action-button" type="submit">Go</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    {% else %}
+      <section class="task-empty-state">
+        <h2 class="govuk-heading-m">{{ emptyState.title }}</h2>
+        <p class="govuk-body">{{ emptyState.body }}</p>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}
